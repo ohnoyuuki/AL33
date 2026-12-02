@@ -254,10 +254,10 @@ void Player::InputMove() {
 		}
 
 		if (Input::GetInstance()->PushKey(DIK_SPACE)) {
-			// 音声再生
+			// ジャンプ音
 			Audio::GetInstance()->PlayWave(soundJumpHandle);
-			// ジャンプ初速
-			velocity_ += Vector3(0, kJumpAcceleration, 0);
+			// ジャンプ初速を設定
+			velocity_.y = kJumpAcceleration;
 			junmpCount_ += 1;
 		}
 		// 空中
@@ -266,8 +266,10 @@ void Player::InputMove() {
 		//2段ジャンプ
 		if (junmpCount_ < maxJump_ && Input::GetInstance()->TriggerKey(DIK_SPACE)) {
 			// 音声再生
+			// ジャンプ音
 			Audio::GetInstance()->PlayWave(soundJumpHandle);
-			velocity_ += Vector3(0.0f, kJumpAcceleration/60.0f+1.0f, 0.0f);
+			// 二段ジャンプの初速を設定
+			velocity_.y = kJumpAcceleration;
 			junmpCount_ += 1;
 		}
 
